@@ -1,3 +1,4 @@
+import {EXTRA_ITEMS,EXTRA_THEMES} from './items-extra.js';
 // Add items here. `art` chooses a pixel sprite in js/render/items.js; `color` is a palette index.
 const group=(category,art,names,prices,colors=[])=>names.map((name,i)=>({id:`${art}_${i}`,name,category,art,color:colors[i]??i,price:prices[i]??prices[0]}));
 export const CATEGORIES={furniture:'가구',tech:'전자·게임',nature:'자연·펫',fantasy:'판타지',theme:'벽·바닥',skin:'슬라임',hat:'머리 장식',wear:'꾸미기',effect:'오라'};
@@ -28,12 +29,15 @@ export const ITEMS=[
  ...group('skin','skin',['민트','딸기','소다','푸딩','포도','복숭아','밤하늘','무지개','유령','고양이','토끼','로봇'],[0,0,0,0,0,60,120,180,120,140,140,220]),
  ...group('hat','hat',['왕관','마법사 모자','새싹','버섯 모자','리본','고양이 귀','토끼 귀','우주 헬멧','베레모','별 머리핀','해적 모자','파티 모자'],[50,80,0,70,50,70,80,180,60,100,120,90]),
  ...group('wear','wear',['빨간 목도리','민트 리본','둥근 안경','천사 날개','박쥐 날개','용사 망토','헤드셋','별 목걸이'],[50,60,70,150,150,120,100,120]),
- ...group('effect','effect',['별빛','하트','눈꽃','마법 불꽃','무지개'],[100,100,130,180,220])
+ ...group('effect','effect',['별빛','하트','눈꽃','마법 불꽃','무지개'],[100,100,130,180,220]),
+ ...EXTRA_ITEMS
 ];
 export const BY_ID=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 export const ROOM_CATS=['furniture','tech','nature','fantasy'];
 export const FREE=ITEMS.filter(i=>i.price===0).map(i=>i.id);
 export const STARTER=['bed_0','rug_0','plant_0','table_0'];
 export const isFurniture=id=>ROOM_CATS.includes(BY_ID[id]?.category);
-export const THEMES=[['#c5d5b6','#e4ebca','#b1c2a2','#d8aa80','#c39472','#755d58','#80aa88'],['#8fcbb7','#b8e3c7','#6eb5a6','#c5c99a','#afb884','#567d73','#e6edb6'],['#8e80ac','#b4a0d0','#70688c','#a99ac3','#8f80ad','#554868','#d9bcfa'],['#efd8aa','#fff0cb','#d0ae83','#d3b695','#b79a82','#927050','#f2c47e'],['#465b83','#6f91ae','#34486e','#7188a3','#5c7292','#303a56','#89e4e5'],['#e7aebb','#f9d6d8','#c98d9f','#e6b9b2','#cf9fa2','#985c78','#f6e9cc']];
+export const THEMES=[['#c5d5b6','#e4ebca','#b1c2a2','#d8aa80','#c39472','#755d58','#80aa88'],['#8fcbb7','#b8e3c7','#6eb5a6','#c5c99a','#afb884','#567d73','#e6edb6'],['#8e80ac','#b4a0d0','#70688c','#a99ac3','#8f80ad','#554868','#d9bcfa'],['#efd8aa','#fff0cb','#d0ae83','#d3b695','#b79a82','#927050','#f2c47e'],['#465b83','#6f91ae','#34486e','#7188a3','#5c7292','#303a56','#89e4e5'],['#e7aebb','#f9d6d8','#c98d9f','#e6b9b2','#cf9fa2','#985c78','#f6e9cc'],...EXTRA_THEMES];
 export const DIFFICULTIES=[{id:'easy',name:'쉬움',reward:50},{id:'normal',name:'보통',reward:100},{id:'hard',name:'어려움',reward:200},{id:'expert',name:'전문가',reward:350}];
+
+export const rarity=item=>item.price>=450?'전설':item.price>=260?'특별':item.price>=130?'희귀':'일반';

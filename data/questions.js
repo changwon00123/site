@@ -1,3 +1,4 @@
+import {EXTRA_QUESTIONS} from './questions-extra.js';
 // [question, choices, correct index, explanation, category, display style]
 const bank={
 easy:[
@@ -53,4 +54,6 @@ easy:[
 ['친구들이 투표에서 특정 친구를 일부러 배제하자고 한다.',['친구 관계를 위해 따른다','누구인지 알아내 공개한다','작품 기준으로 판단하고 압박을 거절한다'],2,'디지털 공간에서도 공정한 참여와 존중이 중요해요.','시민의식','chat'],
 ['내가 만든 영상에 다른 사람의 노래 5초가 들어 있다.',['길이만으로 허용 여부를 단정하지 않고 권리·조건을 확인','5초는 항상 허용','출처를 쓰면 언제나 허용'],0,'사용 길이와 출처 표시만으로 모든 저작권 문제가 해결되지는 않아요.','저작권'],
 ]};
-export const QUESTIONS=Object.entries(bank).flatMap(([level,rows])=>rows.map(([text,choices,answer,explanation,topic,style],i)=>({id:`${level}-${i+1}`,level,text,choices,answer,explanation,topic,style:style??'card'})));
+const expand=(bank,prefix="")=>Object.entries(bank).flatMap(([level,rows])=>rows.map(([text,choices,answer,explanation,topic,style],i)=>({id:`${prefix}${level}-${i+1}`,level,text,choices,answer,explanation,topic,style:style??'card'})));
+
+export const QUESTIONS=[...expand(bank),...expand(EXTRA_QUESTIONS,"x-")];
