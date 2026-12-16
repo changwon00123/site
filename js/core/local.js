@@ -1,5 +1,5 @@
 import {galleryRoom,festivalTally,requireVoting,voteRemaining} from './voting.js';
-import {drawCard,finishRound,applyItem} from './gameplay.js';
+import {drawCard,finishRound,applyItem,setItemActive} from './gameplay.js?v=1.7';
 // Demonstration only. Same browser / same origin; each tab has its own resident identity.
 import {initialClass,initialRoom,initialWallet,makeCode,assert,purchase,answer,editRoom,tally} from './model.js';
 const key='malang-v1-demo';let listeners=new Set();
@@ -21,6 +21,7 @@ export const backend={
  async edit(code,action){return update(code,c=>{playing(c);c.rooms[uid]=editRoom(room(c),c.wallets[uid],action)})},
  async draw(code,type,tier){return update(code,c=>{playing(c);const result=drawCard(room(c),c.wallets[uid],type,tier,Math.random(),crypto.randomUUID());c.rooms[uid]=result.room;c.wallets[uid]=result.wallet;return result})},
  async apply(code,id){return update(code,c=>{playing(c);return c.rooms[uid]=applyItem(room(c),c.wallets[uid],id,crypto.randomUUID())})},
+ async setItemActive(code,id,active){return update(code,c=>{playing(c);return c.rooms[uid]=setItemActive(room(c),c.wallets[uid],id,active,crypto.randomUUID())})},
  async round(code,level,answers){return update(code,c=>{playing(c);const result=finishRound(c.wallets[uid],level,answers,c.meta.bonusUntil>Date.now());c.wallets[uid]=result.wallet;return result})},
  async buy(code,id){return update(code,c=>{playing(c);c.wallets[uid]=purchase(c.wallets[uid],id)})},
  async answer(code,id,choice){return update(code,c=>{playing(c);let r=answer(c.wallets[uid],id,choice,c.meta.bonusUntil>Date.now());c.wallets[uid]=r.wallet;return r})},

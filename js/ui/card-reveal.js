@@ -1,3 +1,4 @@
+import {createTouchEffects} from './card-touch.js?v=1.7';
 import {el,itemPreview} from './common.js';
 import {animateCatalog} from './catalog.js';
 
@@ -53,16 +54,18 @@ export function openCardReveal(item,tier,type,{onDone=()=>{}}={}){
  Object.assign(overlay.style,{position:'fixed',inset:'0',zIndex:'2147483000',display:'grid',placeItems:'center',overflow:'hidden',background:profile.dark,color:'#fff8df'});overlay.style.setProperty('--summon-color',profile.color);
  const oldFocus=document.activeElement,app=document.getElementById('app'),wasInert=app?.inert;
  const fx=el('canvas','summon-fx');fx.setAttribute('aria-hidden','true');Object.assign(fx.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none',imageRendering:'pixelated'});
+ const touchCanvas=el('canvas','summon-touch-fx');touchCanvas.setAttribute('aria-hidden','true');Object.assign(touchCanvas.style,{position:'absolute',inset:'0',width:'100%',height:'100%',zIndex:'3',pointerEvents:'none',imageRendering:'pixelated'});
  const content=el('div','summon-content'),grade=el('div','summon-grade',profile.name+' 카드'),stage=el('div','summon-stage'),card=el('div','summon-card');
  const back=el('div','summon-back');back.append(el('span','summon-emblem','✦'),el('span','summon-back-stars','✦'.repeat(id==='common'?1:id==='rare'?2:3)),el('small','',`${type.name} 카드`));
  const front=el('div','summon-front');front.hidden=true;const art=itemPreview(item);art.dataset.art=item.id;art._item=item;front.append(el('span','summon-grade',profile.name),art,el('span','summon-item-name',item.name));card.append(back,front);stage.append(card);
  const caption=el('div','summon-caption','카드를 여는 중');caption.setAttribute('aria-live','polite');const meter=el('div','summon-meter'),bar=el('i');meter.append(bar);
- const skip=el('button','summon-skip','건너뛰기');skip.type='button';content.append(grade,stage,caption,meter);overlay.append(fx,content,skip);document.body.append(overlay);if(app)app.inert=true;overlay.focus({preventScroll:true});
- let ended=false,raf=0,finishTimer=0,stopArt=()=>{},revealed=false;const start=performance.now();const renderer=effect(fx,profile,id);
+ const skip=el('button','summon-skip','건너뛰기');skip.type='button';content.append(grade,stage,caption,meter);overlay.append(fx,content,touchCanvas,skip);document.body.append(overlay);if(app)app.inert=true;overlay.focus({preventScroll:true});
+ let ended=false,raf=0,finishTimer=0,stopArt=()=>{},revealed=false;const start=performance.now();const renderer=effect(fx,profile,id),touchFX=createTouchEffects(touchCanvas,id,{reduced});
+ overlay.addEventListener('pointerdown',e=>{if(ended||e.target.closest('button')||e.button!==0)return;touchFX.add(e.clientX,e.clientY,performance.now())});
  function showPrize(){if(revealed)return;revealed=true;overlay.classList.add('summon-unsealed');back.hidden=true;front.hidden=false;caption.textContent=item.name;grade.textContent=`${profile.name} 획득!`;if(!reduced)stopArt=animateCatalog(overlay)}
- function close(complete=false){if(ended)return;ended=true;clearTimeout(finishTimer);cancelAnimationFrame(raf);stopArt();overlay.remove();if(app)app.inert=wasInert??false;if(oldFocus?.isConnected)oldFocus.focus({preventScroll:true});if(complete)onDone()}
+ function close(complete=false){if(ended)return;ended=true;clearTimeout(finishTimer);cancelAnimationFrame(raf);stopArt();touchFX.clear();overlay.remove();if(app)app.inert=wasInert??false;if(oldFocus?.isConnected)oldFocus.focus({preventScroll:true});if(complete)onDone()}
  skip.addEventListener('click',()=>close(true));
- function frame(now){if(ended)return;const ms=clamp(now-start,0,duration),after=ms-profile.seal;renderer.paint(reduced?profile.seal+1750:ms,reduced);bar.style.width=`${ms/duration*100}%`;
+ function frame(now){if(ended)return;const ms=clamp(now-start,0,duration),after=ms-profile.seal;renderer.paint(reduced?profile.seal+1750:ms,reduced);bar.style.width=`${ms/duration*100}%`;touchFX.paint(now);
   if(reduced){showPrize();card.style.transform='none'}else{
    let appear=ease(ms/550),float=Math.sin(ms/320)*(id==='epic'?5:3);let xScale=1,scale=.78+appear*.22;
    if(after>=-280&&after<280){xScale=Math.max(.035,Math.abs(after)/280);if(after>=0)showPrize()}

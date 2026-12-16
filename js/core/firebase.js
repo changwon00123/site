@@ -1,5 +1,5 @@
 import {galleryRoom,festivalTally,requireVoting,voteRemaining} from './voting.js';
-import {drawCard,finishRound,applyItem} from './gameplay.js';
+import {drawCard,finishRound,applyItem,setItemActive} from './gameplay.js?v=1.7';
 import {firebaseConfig} from '../config.js';
 import {initialClass,initialRoom,initialWallet,makeCode,assert,purchase,answer,editRoom,tally} from './model.js';
 const CDN='https://www.gstatic.com/firebasejs/12.11.0/';
@@ -23,6 +23,7 @@ export const backend={
  async edit(c,action){return tx(async t=>{const [cs,rs,ws]=await Promise.all([t.get(cRef(c)),t.get(rRef(c)),t.get(wRef(c))]);playing(data(cs));t.set(rRef(c),editRoom(data(rs),data(ws),action))})},
  async draw(c,type,tier){const random=crypto.getRandomValues(new Uint32Array(1))[0]/4294967296,key=crypto.randomUUID();return tx(async t=>{const [cs,rs,ws]=await Promise.all([t.get(cRef(c)),t.get(rRef(c)),t.get(wRef(c))]);playing(data(cs));const result=drawCard(data(rs),data(ws),type,tier,random,key);t.set(rRef(c),result.room);t.set(wRef(c),result.wallet);return result})},
  async apply(c,id){const key=crypto.randomUUID();return tx(async t=>{const [cs,rs,ws]=await Promise.all([t.get(cRef(c)),t.get(rRef(c)),t.get(wRef(c))]);playing(data(cs));const result=applyItem(data(rs),data(ws),id,key);t.set(rRef(c),result);return result})},
+ async setItemActive(c,id,active){const key=crypto.randomUUID();return tx(async t=>{const [cs,rs,ws]=await Promise.all([t.get(cRef(c)),t.get(rRef(c)),t.get(wRef(c))]);playing(data(cs));const result=setItemActive(data(rs),data(ws),id,active,key);t.set(rRef(c),result);return result})},
  async round(c,level,answers){return tx(async t=>{const [cs,ws]=await Promise.all([t.get(cRef(c)),t.get(wRef(c))]);let meta=data(cs);playing(meta);const result=finishRound(data(ws),level,answers,meta.bonusUntil>Date.now());t.set(wRef(c),result.wallet);return result})},
  async buy(c,id){return tx(async t=>{const [cs,ws]=await Promise.all([t.get(cRef(c)),t.get(wRef(c))]);playing(data(cs));t.set(wRef(c),purchase(data(ws),id))})},
  async answer(c,id,choice){return tx(async t=>{const [cs,ws]=await Promise.all([t.get(cRef(c)),t.get(wRef(c))]);let meta=data(cs);playing(meta);const result=answer(data(ws),id,choice,meta.bonusUntil>Date.now());t.set(wRef(c),result.wallet);return result})},
