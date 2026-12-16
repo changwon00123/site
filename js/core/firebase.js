@@ -1,3 +1,4 @@
+import {galleryRoom,festivalTally,requireVoting,voteRemaining} from './voting.js';
 import {drawCard,finishRound,applyItem} from './gameplay.js';
 import {firebaseConfig} from '../config.js';
 import {initialClass,initialRoom,initialWallet,makeCode,assert,purchase,answer,editRoom,tally} from './model.js';
@@ -7,7 +8,7 @@ const app=initializeApp(firebaseConfig),auth=a.getAuth(app),db=f.getFirestore(ap
 await a.setPersistence(auth,a.browserSessionPersistence);await auth.authStateReady();
 const u=()=>{assert(auth.currentUser,'먼저 로그인해 주세요.');return auth.currentUser.uid};
 const cRef=c=>f.doc(db,'villages',c),rRef=(c,id=u())=>f.doc(db,'villages',c,'rooms',id),wRef=(c,id=u())=>f.doc(db,'villages',c,'wallets',id),vRef=(c,id=u())=>f.doc(db,'villages',c,'votes',id),gRef=(c,id)=>f.doc(db,'villages',c,'gallery',String(id)),col=(c,name)=>f.collection(db,'villages',c,name);
-const data=s=>s.exists()?s.data():null;
+const data=s=>s.exists()?s.data({serverTimestamps:'estimate'}):null;
 const docWatch=(ref,fn,err)=>f.onSnapshot(ref,s=>fn(data(s)),err||console.error);
 const colWatch=(ref,fn,err)=>f.onSnapshot(ref,s=>fn(s.docs.map(d=>d.data())),err||console.error);
 const tx=fn=>f.runTransaction(db,fn);const playing=c=>assert(c?.phase==='play','꾸미기 시간이 끝났어요.');
@@ -26,9 +27,24 @@ export const backend={
  async buy(c,id){return tx(async t=>{const [cs,ws]=await Promise.all([t.get(cRef(c)),t.get(wRef(c))]);playing(data(cs));t.set(wRef(c),purchase(data(ws),id))})},
  async answer(c,id,choice){return tx(async t=>{const [cs,ws]=await Promise.all([t.get(cRef(c)),t.get(wRef(c))]);let meta=data(cs);playing(meta);const result=answer(data(ws),id,choice,meta.bonusUntil>Date.now());t.set(wRef(c),result.wallet);return result})},
  async submit(c,title,intro){return tx(async t=>{const [cs,rs]=await Promise.all([t.get(cRef(c)),t.get(rRef(c))]);assert(data(cs)?.phase==='exhibit','출품 시간이 아니에요.');assert(!data(rs)?.submitted,'이미 출품했어요.');t.update(rRef(c),{title,intro,submitted:true,updatedAt:Date.now()})})},
- async vote(c,target){return tx(async t=>{const [cs,rs,vs,gs]=await Promise.all([t.get(cRef(c)),t.get(rRef(c)),t.get(vRef(c)),t.get(gRef(c,target))]);assert(data(cs)?.phase==='vote','투표 시간이 아니에요.');assert(!vs.exists(),'이미 투표했어요.');assert(gs.exists()&&data(rs)?.number!==target,'투표할 수 없는 작품이에요.');t.set(vRef(c),{target})})},
+ async vote(c,target){return tx(async t=>{const [cs,rs,vs,gs]=await Promise.all([t.get(cRef(c)),t.get(rRef(c)),t.get(vRef(c)),t.get(gRef(c,target))]);requireVoting(data(cs));assert(!vs.exists(),'이미 투표했어요.');assert(gs.exists()&&data(rs)?.number!==target,'투표할 수 없는 작품이에요.');t.set(vRef(c),{target})})},
  async patchClass(c,patch){await f.updateDoc(cRef(c),patch)},
- async startVote(c){const meta=await this.getClass(c);assert(meta.phase==='exhibit','먼저 출품을 시작하세요.');const rooms=(await f.getDocs(col(c,'rooms'))).docs.map(d=>d.data()).filter(r=>r.submitted);assert(rooms.length,'출품작이 없어요.');const batch=f.writeBatch(db);for(const r of rooms){const {number,theme,skin,hat,wear,effect,furniture,title,intro}=r;batch.set(gRef(c,number),{number,theme,skin,hat,wear,effect,furniture,title,intro})}batch.update(cRef(c),{phase:'vote'});await batch.commit()},
- async publish(c){const meta=await this.getClass(c);assert(meta.phase==='closed','투표를 마감하세요.');const [rooms,votes]=await Promise.all([f.getDocs(col(c,'rooms')),f.getDocs(col(c,'votes'))]);await f.updateDoc(cRef(c),{phase:'results',results:tally(rooms.docs.map(d=>d.data()),votes.docs.map(d=>d.data()))})},
+ async startVote(c){
+  // Read every room in the transaction. Concurrent edits or joins force a retry, so all entries are frozen together.
+  for(let attempt=0;attempt<4;attempt++){
+   const refs=(await f.getDocs(col(c,'rooms'))).docs.map(d=>d.ref);
+   try{return await tx(async t=>{
+    const meta=data(await t.get(cRef(c)));assert(['play','exhibit'].includes(meta?.phase),'이미 투표가 시작됐어요.');
+    assert(refs.length===meta.nextNumber-1,'VOTE_JOIN_RACE');
+    assert(refs.length>=2,'두 명 이상 입장해야 투표할 수 있어요.');
+    const rooms=await Promise.all(refs.map(async ref=>data(await t.get(ref))));
+    assert(rooms.every(Boolean),'VOTE_JOIN_RACE');
+    for(const r of rooms)t.set(gRef(c,r.number),galleryRoom(r));
+    t.update(cRef(c),{phase:'vote',voteStartedAt:f.serverTimestamp(),deadline:0,bonusUntil:0,message:'최고의 집에 투표해 주세요!',messageId:Date.now()});
+   })}catch(e){if(e.message!=='VOTE_JOIN_RACE')throw e}
+  }throw new Error('주민 입장 중이에요. 잠시 후 다시 시작해 주세요.');
+ },
+ async closeVote(c){return tx(async t=>{const meta=data(await t.get(cRef(c)));if(meta?.phase!=='vote')return;assert(voteRemaining(meta)===0,'아직 투표 시간이 남았어요.');t.update(cRef(c),{phase:'closed',deadline:0})})},
+ async publish(c){const meta=await this.getClass(c);assert(meta.phase==='closed','투표를 마감하세요.');const [rooms,gallery,votes]=await Promise.all([f.getDocs(col(c,'rooms')),f.getDocs(col(c,'gallery')),f.getDocs(col(c,'votes'))]);await f.updateDoc(cRef(c),{phase:'results',results:festivalTally(rooms.docs.map(d=>d.data()),gallery.docs.map(d=>d.data()),votes.docs.map(d=>d.data()))})},
  async grant(c,id,amount){return tx(async t=>{let r=wRef(c,id),w=data(await t.get(r));assert(w,'주민이 없어요.');t.update(r,{coins:w.coins+amount,updatedAt:Date.now()})})}
 };
