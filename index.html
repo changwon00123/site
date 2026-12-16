@@ -3,49 +3,72 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>우리 반 AI 미니홈피 만들기</title>
+  <title>우리 반 크리에이터 스튜디오</title>
   <style>
     :root {
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --ink: #162032;
-      --muted: #5d6a82;
-      --line: #e2e8f2;
-      --accent: #2563eb;
-      --accent-soft: #eff6ff;
+      --bg-grad: radial-gradient(circle at 15% 10%, #e0e7ff 0%, #f8fafc 45%, #fce7f3 100%);
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #ffffff;
+      --surface-muted: rgba(241, 245, 249, 0.9);
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: rgba(148, 163, 184, 0.24);
+      --accent: #4f46e5;
+      --accent-2: #ec4899;
+      --accent-soft: rgba(79, 70, 229, 0.11);
       --accent-ink: #ffffff;
-      --radius: 18px;
+      --banner-grad: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #ec4899 100%);
+      --shadow: 0 14px 34px -10px rgba(15, 23, 42, 0.12);
+      --radius-lg: 24px;
+      --radius-md: 16px;
     }
 
     body[data-theme="ocean"] {
-      --bg: #eaf6ff;
+      --bg-grad: radial-gradient(circle at 12% 10%, #bae6fd 0%, #f0f9ff 48%, #ccfbf1 100%);
       --accent: #0284c7;
-      --accent-soft: #e0f2fe;
+      --accent-2: #0d9488;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --banner-grad: linear-gradient(135deg, #0284c7 0%, #0ea5e9 55%, #14b8a6 100%);
     }
+
     body[data-theme="berry"] {
-      --bg: #fdf1f7;
+      --bg-grad: radial-gradient(circle at 85% 8%, #fbcfe8 0%, #fff1f2 48%, #ede9fe 100%);
       --accent: #db2777;
-      --accent-soft: #fce7f3;
+      --accent-2: #9333ea;
+      --accent-soft: rgba(219, 39, 119, 0.12);
+      --banner-grad: linear-gradient(135deg, #db2777 0%, #f43f5e 55%, #a855f7 100%);
     }
+
     body[data-theme="mint"] {
-      --bg: #ecfdf5;
+      --bg-grad: radial-gradient(circle at 15% 12%, #a7f3d0 0%, #f0fdf4 50%, #fef9c3 100%);
       --accent: #059669;
-      --accent-soft: #d1fae5;
+      --accent-2: #65a30d;
+      --accent-soft: rgba(5, 150, 105, 0.12);
+      --banner-grad: linear-gradient(135deg, #059669 0%, #10b981 55%, #84cc16 100%);
     }
+
     body[data-theme="sunset"] {
-      --bg: #fff6ed;
+      --bg-grad: radial-gradient(circle at 80% 10%, #fed7aa 0%, #fff7ed 48%, #fecdd3 100%);
       --accent: #ea580c;
-      --accent-soft: #ffedd5;
+      --accent-2: #e11d48;
+      --accent-soft: rgba(234, 88, 12, 0.12);
+      --banner-grad: linear-gradient(135deg, #ea580c 0%, #f97316 55%, #f43f5e 100%);
     }
+
     body[data-theme="night"] {
-      --bg: #0f172a;
-      --card: #1e293b;
+      --bg-grad: radial-gradient(circle at 20% 10%, #1e1b4b 0%, #090d16 55%, #0f172a 100%);
+      --surface: rgba(23, 31, 48, 0.86);
+      --surface-solid: #171f30;
+      --surface-muted: rgba(30, 41, 59, 0.85);
       --ink: #f8fafc;
       --muted: #94a3b8;
-      --line: #334155;
-      --accent: #60a5fa;
-      --accent-soft: #172554;
-      --accent-ink: #0f172a;
+      --line: rgba(148, 163, 184, 0.16);
+      --accent: #818cf8;
+      --accent-2: #f472b6;
+      --accent-soft: rgba(129, 140, 248, 0.16);
+      --accent-ink: #090d16;
+      --banner-grad: linear-gradient(135deg, #3730a3 0%, #6d28d9 55%, #be185d 100%);
+      --shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.55);
     }
 
     * {
@@ -55,23 +78,24 @@
 
     body {
       margin: 0;
+      min-height: 100dvh;
       font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      background: var(--bg);
+      background: var(--bg-grad);
+      background-attachment: fixed;
       color: var(--ink);
       line-height: 1.5;
-      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .wrap {
       width: 100%;
-      max-width: 540px;
+      max-width: 520px;
       margin: 0 auto;
-      padding: 12px 14px 56px;
+      padding: 14px 14px 68px;
     }
 
     body.teacher-mode .wrap {
-      max-width: 1240px;
-      padding: 20px 24px 64px;
+      max-width: 1280px;
+      padding: 20px 24px 72px;
     }
 
     .topbar {
@@ -79,7 +103,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
 
@@ -89,25 +113,26 @@
       gap: 8px;
       font-weight: 800;
       font-size: 14px;
-      background: var(--card);
+      letter-spacing: -0.02em;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--line);
-      padding: 7px 12px;
+      padding: 8px 14px;
       border-radius: 999px;
+      box-shadow: var(--shadow);
     }
 
-    .pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
+    .status-dot {
+      width: 8px;
+      height: 8px;
       border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
     }
 
     .top-actions {
       display: flex;
       gap: 6px;
-      flex-wrap: wrap;
     }
 
     button, input, textarea {
@@ -117,10 +142,11 @@
 
     .btn {
       border: 1px solid var(--line);
-      background: var(--card);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
       color: var(--ink);
-      border-radius: 12px;
-      padding: 9px 12px;
+      border-radius: 14px;
+      padding: 9px 13px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
@@ -129,17 +155,23 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
     }
 
     .btn:disabled {
-      opacity: 0.55;
+      opacity: 0.5;
       cursor: not-allowed;
     }
 
     .btn-primary {
       background: var(--accent);
       color: var(--accent-ink);
-      border-color: var(--accent);
+      border-color: transparent;
+      box-shadow: 0 8px 20px -6px var(--accent);
     }
 
     .btn-soft {
@@ -148,200 +180,306 @@
       border-color: transparent;
     }
 
-    .card {
-      background: var(--card);
+    .glass-card {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
       border: 1px solid var(--line);
-      border-radius: var(--radius);
+      border-radius: var(--radius-lg);
       padding: 16px;
       margin-bottom: 12px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+      box-shadow: var(--shadow);
     }
 
-    .nick-bar {
+    .nick-row {
       display: flex;
       gap: 8px;
-      align-items: center;
     }
 
-    .nick-bar input {
+    .nick-row input {
       flex: 1;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--ink);
-      border-radius: 12px;
-      padding: 10px 12px;
       min-width: 0;
-    }
-
-    .friends-strip {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      margin-top: 10px;
-      scrollbar-width: thin;
-    }
-
-    .friend-chip {
-      flex-shrink: 0;
       border: 1px solid var(--line);
-      background: var(--bg);
+      background: var(--surface-muted);
       color: var(--ink);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-weight: 600;
+      outline: none;
     }
 
-    .friend-chip.active {
-      background: var(--accent);
-      color: var(--accent-ink);
+    .nick-row input:focus {
       border-color: var(--accent);
     }
 
-    .hero-head {
+    .friends-bar {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-top: 10px;
+      padding-bottom: 2px;
+    }
+
+    .friend-pill {
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+      background: var(--surface-muted);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .friend-pill.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: transparent;
+    }
+
+    /* 쇼케이스 벤토 히어로 */
+    .showcase {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .hero-banner {
+      background: var(--banner-grad);
+      padding: 20px 18px 24px;
+      color: #ffffff;
+      position: relative;
+    }
+
+    .hero-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.92;
+      margin-bottom: 14px;
+    }
+
+    .hero-tag {
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .hero-main {
       display: flex;
       align-items: center;
       gap: 14px;
     }
 
-    .avatar {
-      width: 64px;
-      height: 64px;
-      border-radius: 20px;
-      background: var(--accent-soft);
-      border: 2px solid var(--accent);
+    .avatar-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 2px solid rgba(255, 255, 255, 0.65);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 34px;
+      font-size: 36px;
       flex-shrink: 0;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
     }
 
     .hero-title {
       margin: 0;
-      font-size: 20px;
-      line-height: 1.25;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
       word-break: break-word;
     }
 
     .hero-sub {
-      margin: 4px 0 0;
-      font-size: 14px;
-      color: var(--muted);
+      margin: 5px 0 0;
+      font-size: 13px;
+      opacity: 0.92;
       word-break: break-word;
     }
 
-    .cards-grid {
+    .hero-mood {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .bento-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 8px;
-      margin-top: 14px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding: 14px;
     }
 
-    .info-card {
-      background: var(--bg);
-      border-radius: 14px;
-      padding: 11px 12px;
+    .bento-tile {
+      background: var(--surface-muted);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
     }
 
-    .info-label {
-      display: block;
+    .bento-tile:first-child:nth-last-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    .bento-k {
       font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 2px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin-bottom: 3px;
     }
 
-    .info-val {
+    .bento-v {
       font-size: 14px;
       font-weight: 800;
+      color: var(--ink);
       word-break: break-word;
     }
 
-    .tabs {
+    /* 탭 바 */
+    .seg-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: var(--card);
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--line);
       padding: 5px;
-      border-radius: 15px;
+      border-radius: 18px;
       margin-bottom: 12px;
+      box-shadow: var(--shadow);
     }
 
-    .tab-btn {
+    .seg-btn {
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
-      padding: 9px 6px;
-      border-radius: 11px;
+      padding: 10px 4px;
+      border-radius: 13px;
       cursor: pointer;
       min-height: 40px;
+      transition: all 0.15s ease;
     }
 
-    .tab-btn.active {
+    .seg-btn.active {
       background: var(--accent);
       color: var(--accent-ink);
+      box-shadow: 0 6px 16px -6px var(--accent);
     }
 
-    .panel {
+    .tab-view {
       display: none;
     }
 
-    .panel.active {
+    .tab-view.active {
       display: block;
     }
 
-    .chat-log {
-      max-height: 240px;
+    /* 템플릿 그리드 */
+    .tpl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .tpl-card {
+      text-align: left;
+      border: 1px solid var(--line);
+      background: var(--surface-muted);
+      color: var(--ink);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .tpl-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .tpl-badge {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .tpl-name {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .tpl-desc {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* 채팅 UI */
+    .chat-box {
+      max-height: 230px;
       overflow-y: auto;
-      background: var(--bg);
-      border-radius: 14px;
-      padding: 10px;
+      background: var(--surface-muted);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px;
       margin-bottom: 10px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .bubble {
-      padding: 9px 12px;
-      border-radius: 14px;
-      font-size: 14px;
-      max-width: 88%;
+    .msg {
+      padding: 9px 13px;
+      border-radius: 16px;
+      font-size: 13px;
+      max-width: 86%;
       word-break: break-word;
     }
 
-    .bubble.user {
+    .msg.me {
       align-self: flex-end;
       background: var(--accent);
       color: var(--accent-ink);
+      border-bottom-right-radius: 4px;
     }
 
-    .bubble.ai {
+    .msg.bot {
       align-self: flex-start;
-      background: var(--card);
-      border: 1px solid var(--line);
+      background: var(--surface-solid);
       color: var(--ink);
+      border: 1px solid var(--line);
+      border-bottom-left-radius: 4px;
     }
 
-    .quick-prompts {
+    .chip-row {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
       margin-bottom: 10px;
     }
 
-    .quick-chip {
+    .chip {
       border: 1px solid var(--line);
-      background: var(--bg);
+      background: var(--surface-muted);
       color: var(--ink);
       border-radius: 999px;
-      padding: 5px 10px;
+      padding: 6px 11px;
       font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -354,71 +492,74 @@
       font-size: 12px;
       font-weight: 800;
       margin-bottom: 4px;
+      color: var(--muted);
     }
 
-    .field input, .field textarea {
+    .field input {
       width: 100%;
       border: 1px solid var(--line);
-      background: var(--bg);
+      background: var(--surface-muted);
       color: var(--ink);
-      border-radius: 12px;
+      border-radius: 13px;
       padding: 10px 12px;
     }
 
-    .guest-row {
-      padding: 11px 12px;
-      border-radius: 13px;
-      background: var(--bg);
+    .guest-card {
+      background: var(--surface-muted);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
       margin-bottom: 8px;
     }
 
-    .guest-head {
+    .guest-meta {
       display: flex;
       justify-content: space-between;
       font-size: 12px;
       margin-bottom: 3px;
     }
 
-    .guest-msg {
+    .guest-text {
       font-size: 14px;
       word-break: break-word;
     }
 
-    .teacher-panel {
+    /* 칠판 모드 */
+    .board-panel {
       display: none;
     }
 
-    body.teacher-mode .teacher-panel {
+    body.teacher-mode .board-panel {
       display: block;
     }
 
-    .teacher-grid {
+    .board-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 12px;
       margin-top: 12px;
     }
 
-    .student-tile {
-      background: var(--bg);
+    .board-tile {
+      background: var(--surface-muted);
       border: 1px solid var(--line);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 14px;
       cursor: pointer;
     }
 
-    .status-line {
+    .hint {
       font-size: 12px;
       color: var(--muted);
       margin-top: 6px;
       min-height: 16px;
     }
 
-    .empty-msg {
+    .empty {
       text-align: center;
       color: var(--muted);
       font-size: 13px;
-      padding: 14px 8px;
+      padding: 16px 8px;
     }
   </style>
 </head>
@@ -426,511 +567,616 @@
   <div class="wrap">
     <div class="topbar">
       <div class="brand">
-        <span>🤖 우리 반 AI 미니홈피</span>
-        <span class="pill" id="connPill">동기화 중</span>
+        <span class="status-dot" id="liveDot"></span>
+        <span>CREATOR STUDIO</span>
+        <span id="connLabel" style="font-size:11px; color:var(--muted);">연결 중</span>
       </div>
       <div class="top-actions">
-        <button class="btn btn-soft" type="button" id="goMyHomeBtn">내 홈피로</button>
-        <button class="btn" type="button" id="teacherToggleBtn">🖥️ 칠판</button>
+        <button class="btn btn-soft" type="button" id="myHomeBtn">내 홈피</button>
+        <button class="btn" type="button" id="boardBtn">🖥️ 칠판</button>
       </div>
     </div>
 
     <!-- 칠판 모드 -->
-    <section class="teacher-panel card">
+    <section class="glass-card board-panel">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
         <div>
-          <h2 style="margin:0; font-size:18px;">👩‍🏫 실시간 학생 페이지 (<span id="boardCount">0</span>명)</h2>
-          <div style="font-size:12px; color:var(--muted);">카드를 누르면 해당 학생 페이지로 이동합니다.</div>
+          <h2 style="margin:0; font-size:18px; font-weight:900;">실시간 우리 반 스튜디오 (<span id="boardTotal">0</span>)</h2>
+          <div style="font-size:12px; color:var(--muted);">카드를 탭하면 큰 화면에 해당 학생 페이지가 열립니다.</div>
         </div>
-        <button class="btn btn-soft" type="button" id="manualRefreshBtn">↻ 지금 새로고침</button>
+        <button class="btn btn-soft" type="button" id="refreshNowBtn">↻ 새로고침</button>
       </div>
-      <div class="teacher-grid" id="teacherGrid"></div>
+      <div class="board-grid" id="boardGrid"></div>
     </section>
 
-    <!-- 닉네임 접속 & 친구 투어 바 -->
-    <section class="card">
-      <form class="nick-bar" id="nickForm">
+    <!-- 닉네임 입장 & 친구 스튜디오 바 -->
+    <section class="glass-card">
+      <form class="nick-row" id="nickForm">
         <input id="nickInput" type="text" maxlength="16" placeholder="내 닉네임 입력 (예: 지훈)" required />
         <button class="btn btn-primary" type="submit">입장</button>
       </form>
-      <div class="friends-strip" id="friendsStrip"></div>
+      <div class="friends-bar" id="friendsBar"></div>
     </section>
 
-    <!-- 현재 보고 있는 페이지(내 홈피 또는 친구 홈피) -->
-    <section class="card" id="showcaseCard">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
-        <span class="pill" id="modeBadge">내 홈피</span>
-        <span style="font-size:12px; color:var(--muted);" id="viewingNickLabel">닉네임: -</span>
-      </div>
-      <div class="hero-head">
-        <div class="avatar" id="viewEmoji">🦖</div>
-        <div>
-          <h1 class="hero-title" id="viewTitle">제목</h1>
-          <p class="hero-sub" id="viewSubtitle">부제목</p>
-          <span class="pill" id="viewMood" style="margin-top:6px; display:inline-block;">😎 기분</span>
+    <!-- 메인 벤토 쇼케이스 -->
+    <section class="glass-card showcase">
+      <div class="hero-banner">
+        <div class="hero-top-meta">
+          <span class="hero-tag" id="badgeRole">MY STUDIO</span>
+          <span id="badgeOwner">@guest</span>
+        </div>
+        <div class="hero-main">
+          <div class="avatar-ring" id="heroEmoji">🎮</div>
+          <div>
+            <h1 class="hero-title" id="heroTitle">나만의 스튜디오</h1>
+            <p class="hero-sub" id="heroSub">템플릿을 고르거나 AI 채팅으로 내 페이지를 꾸며 보세요.</p>
+            <span class="hero-mood" id="heroMood">⚡ 오늘 텐션 최고</span>
+          </div>
         </div>
       </div>
-      <div class="cards-grid" id="viewCards"></div>
+      <div class="bento-grid" id="bentoGrid"></div>
     </section>
 
-    <!-- 하단 탭 -->
-    <nav class="tabs">
-      <button class="tab-btn active" type="button" data-tab="ai">💬 AI 만들기·수정</button>
-      <button class="tab-btn" type="button" data-tab="guest">💌 방명록 (<span id="guestBadgeCount">0</span>)</button>
-      <button class="tab-btn" type="button" data-tab="direct">⚙️ 직접 글쓰기</button>
+    <!-- 4탭 내비게이션 -->
+    <nav class="seg-tabs">
+      <button class="seg-btn active" type="button" data-view="tpl">🎨 템플릿</button>
+      <button class="seg-btn" type="button" data-view="ai">🤖 AI 채팅</button>
+      <button class="seg-btn" type="button" data-view="guest">💬 방명록 (<span id="guestNum">0</span>)</button>
+      <button class="seg-btn" type="button" data-view="edit">✍️ 직접</button>
     </nav>
 
-    <!-- 탭 1: Gemini 채팅으로 만들고 수정하기 -->
-    <section class="panel active" id="panel-ai">
-      <div class="card">
-        <div style="font-size:13px; font-weight:800; margin-bottom:6px;">AI에게 말로 요청하기</div>
-        <div class="quick-prompts">
-          <button type="button" class="quick-chip" data-prompt="나는 축구를 좋아하고 최애 음식은 치킨이야. 내 홈피 만들어줘!">첫 홈피 만들기</button>
-          <button type="button" class="quick-chip" data-prompt="배경 테마를 밤하늘(night)로 바꾸고 이모지를 🚀로 바꿔줘">밤하늘·로켓 변경</button>
-          <button type="button" class="quick-chip" data-prompt="좋아하는 게임 카드와 오늘의 미션 카드를 추가해줘">카드 2개 추가</button>
-        </div>
+    <!-- 1. 원탭 템플릿 선택 -->
+    <section class="tab-view active" id="view-tpl">
+      <div class="glass-card">
+        <div style="font-size:14px; font-weight:800; margin-bottom:10px;">원하는 스타일 템플릿을 눌러 보세요</div>
+        <div class="tpl-grid" id="tplGrid"></div>
+        <div class="hint" id="tplStatus"></div>
+      </div>
+    </section>
 
-        <div class="chat-log" id="chatLog">
-          <div class="bubble ai">안녕! "나는 마인크래프트랑 떡볶이를 좋아해. 내 홈피 만들어줘"처럼 편하게 말해 봐. 만든 뒤에도 채팅으로 계속 바꿀 수 있어!</div>
+    <!-- 2. Gemini AI 채팅 생성·수정 -->
+    <section class="tab-view" id="view-ai">
+      <div class="glass-card">
+        <div class="chip-row">
+          <button type="button" class="chip" data-ask="나는 축구랑 치킨을 좋아해. 내 홈피를 멋지게 만들어줘!">첫 홈피 만들기</button>
+          <button type="button" class="chip" data-ask="밤하늘 테마로 바꾸고 이모지를 🚀로, 필살기 카드를 추가해줘">밤하늘·카드 추가</button>
+          <button type="button" class="chip" data-ask="말투를 신나는 크리에이터 느낌으로 바꿔줘">말투 변신</button>
         </div>
-
-        <form id="aiChatForm" style="display:flex; gap:8px;">
-          <input id="aiPromptInput" type="text" maxlength="200" placeholder="예: 배경을 바다색으로 바꾸고 퀴즈 카드 넣어줘" required style="flex:1; border:1px solid var(--line); background:var(--bg); color:var(--ink); border-radius:12px; padding:10px 12px; min-width:0;" />
-          <button class="btn btn-primary" type="submit" id="aiSendBtn">전송</button>
+        <div class="chat-box" id="chatBox">
+          <div class="msg bot">안녕! 템플릿을 고른 뒤 "배경 바다색으로 바꿔줘"처럼 말하거나, 바로 "나는 게임과 마라탕을 좋아해. 내 홈피 만들어줘"라고 말해 봐!</div>
+        </div>
+        <form id="chatForm" style="display:flex; gap:8px;">
+          <input id="chatInput" type="text" maxlength="200" placeholder="어떻게 바꿀까요? (예: 최애 간식 카드 추가해줘)" required style="flex:1; min-width:0; border:1px solid var(--line); background:var(--surface-muted); color:var(--ink); border-radius:13px; padding:10px 12px;" />
+          <button class="btn btn-primary" type="submit" id="chatSend">보내기</button>
         </form>
-        <div class="status-line" id="aiStatus"></div>
+        <div class="hint" id="chatStatus"></div>
       </div>
     </section>
 
-    <!-- 탭 2: 방명록 -->
-    <section class="panel" id="panel-guest">
-      <form class="card" id="guestForm">
+    <!-- 3. 방명록 -->
+    <section class="tab-view" id="view-guest">
+      <form class="glass-card" id="guestForm">
         <div class="field">
-          <label for="guestAuthorInput">내 이름/닉네임</label>
-          <input id="guestAuthorInput" type="text" maxlength="16" placeholder="남기는 사람 이름" required />
+          <label for="guestWho">내 닉네임</label>
+          <input id="guestWho" type="text" maxlength="16" placeholder="남기는 사람 이름" required />
         </div>
         <div class="field">
-          <label for="guestMsgInput">방명록 메시지</label>
-          <input id="guestMsgInput" type="text" maxlength="120" placeholder="친구에게 응원이나 감상 남기기" required />
+          <label for="guestSay">응원·인사 한마디</label>
+          <input id="guestSay" type="text" maxlength="120" placeholder="홈페이지 진짜 멋지다!" required />
         </div>
-        <button class="btn btn-primary" style="width:100%;" type="submit" id="guestSubmitBtn">방명록 남기기</button>
-        <div class="status-line" id="guestStatus"></div>
+        <button class="btn btn-primary" style="width:100%;" type="submit" id="guestSend">방명록 남기기</button>
+        <div class="hint" id="guestStatus"></div>
       </form>
-
-      <div class="card">
-        <h3 style="margin:0 0 10px; font-size:15px;">남겨진 방명록</h3>
-        <div id="guestList"></div>
+      <div class="glass-card">
+        <div style="font-size:14px; font-weight:800; margin-bottom:10px;">남겨진 방명록</div>
+        <div id="guestBox"></div>
       </div>
     </section>
 
-    <!-- 탭 3: 직접 폼으로 간단 저장 -->
-    <section class="panel" id="panel-direct">
-      <form class="card" id="directForm">
+    <!-- 4. 직접 입력 -->
+    <section class="tab-view" id="view-edit">
+      <form class="glass-card" id="editForm">
         <div class="field">
-          <label for="directTitle">홈페이지 제목</label>
-          <input id="directTitle" type="text" maxlength="36" required />
+          <label for="editTitle">제목</label>
+          <input id="editTitle" type="text" maxlength="36" required />
         </div>
         <div class="field">
-          <label for="directSubtitle">한줄 소개</label>
-          <input id="directSubtitle" type="text" maxlength="80" />
+          <label for="editSub">한줄 소개</label>
+          <input id="editSub" type="text" maxlength="80" />
         </div>
         <div class="field">
-          <label for="directEmoji">대표 이모지</label>
-          <input id="directEmoji" type="text" maxlength="8" />
+          <label for="editEmoji">이모지</label>
+          <input id="editEmoji" type="text" maxlength="8" />
         </div>
         <div class="field">
-          <label for="directCard1">카드 1 (예: 최애 음식 : 엽떡)</label>
-          <input id="directCard1" type="text" maxlength="55" placeholder="항목 : 내용" />
+          <label for="editC1">카드 1 (예: 최애 음식 : 떡볶이)</label>
+          <input id="editC1" type="text" maxlength="55" />
         </div>
         <div class="field">
-          <label for="directCard2">카드 2 (예: 취미 : 농구)</label>
-          <input id="directCard2" type="text" maxlength="55" placeholder="항목 : 내용" />
+          <label for="editC2">카드 2 (예: 취미 : 축구)</label>
+          <input id="editC2" type="text" maxlength="55" />
         </div>
-        <button class="btn btn-primary" style="width:100%;" type="submit" id="directSaveBtn">바로 저장하기</button>
-        <div class="status-line" id="directStatus"></div>
+        <button class="btn btn-primary" style="width:100%;" type="submit" id="editSave">바로 저장</button>
+        <div class="hint" id="editStatus"></div>
       </form>
     </section>
   </div>
 
   <script>
     const SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxgbEs8itaW-6lsmKUoxef6F4wibjDM-_y0X-avBXeDOjuwYcIgZKwbE6hPar6CufI/exec";
-    const LOCAL_CACHE_KEY = "ai_class_homepage_cache_v2";
-    const MY_NICK_KEY = "ai_class_my_nick_v2";
+    const CACHE_KEY = "creator_studio_v3";
+    const NICK_KEY = "creator_studio_nick_v3";
+
+    const TEMPLATES = [
+      {
+        id: "gamer",
+        badge: "🕹️",
+        name: "프로 게이머",
+        desc: "네온 퍼플 · 주력 종목 & 랭크",
+        theme: "classic",
+        emoji: "🕹️",
+        title: "레벨업 중인 게이머 아지트",
+        subtitle: "오늘도 한 판 이기고 갑니다!",
+        mood: "🔥 승률 상승 중",
+        cards: [
+          { label: "주력 게임", value: "브롤스타즈 / 마크" },
+          { label: "최애 간식", value: "허니버터칩" },
+          { label: "나의 필살기", value: "막판 역전승" }
+        ]
+      },
+      {
+        id: "cyber",
+        badge: "🚀",
+        name: "미드나잇 크루",
+        desc: "다크 네온 · 비밀 랩 & 미션",
+        theme: "night",
+        emoji: "🚀",
+        title: "심야 크리에이터 랩",
+        subtitle: "상상이 현실이 되는 나만의 기지",
+        mood: "✨ 아이디어 폭발",
+        cards: [
+          { label: "요즘 꽂힌 것", value: "우주 & 로봇" },
+          { label: "오늘의 미션", value: "방명록 5개 받기" },
+          { label: "한줄 각오", value: "도전은 멈추지 않아!" }
+        ]
+      },
+      {
+        id: "pastel",
+        badge: "🍓",
+        name: "달콤 크리에이터",
+        desc: "베리 핑크 · 최애픽 & TMI",
+        theme: "berry",
+        emoji: "🍓",
+        title: "달콤상큼 내 취향 보관함",
+        subtitle: "좋아하는 것만 가득 담은 공간",
+        mood: "💖 기분 몽글몽글",
+        cards: [
+          { label: "최애 음식", value: "딸기탕후루 & 떡볶이" },
+          { label: "취미", value: "그림 그리기 & 노래" },
+          { label: "비밀 TMI", value: "단 걸 보면 못 참아" }
+        ]
+      },
+      {
+        id: "ocean",
+        badge: "🌊",
+        name: "시원한 썸머",
+        desc: "오션 블루 · 여행 & 버킷리스트",
+        theme: "ocean",
+        emoji: "🌊",
+        title: "시원한 파도 속 내 홈피",
+        subtitle: "놀러 와서 편하게 쉬다 가세요!",
+        mood: "😎 여유 만점",
+        cards: [
+          { label: "가보고 싶은 곳", value: "제주도 바다" },
+          { label: "좋아하는 스포츠", value: "수영 & 달리기" },
+          { label: "버킷리스트", value: "내 게임 만들기" }
+        ]
+      }
+    ];
 
     const params = new URLSearchParams(location.search);
     if (params.get("mode") === "teacher" || location.hash === "#teacher") {
       document.body.classList.add("teacher-mode");
     }
 
-    let myNick = cleanNick(params.get("user") || localStorage.getItem(MY_NICK_KEY) || "");
+    let myNick = cleanNick(params.get("user") || localStorage.getItem(NICK_KEY) || "");
     let viewingNick = myNick;
-    let dbCache = loadLocal();
-    let busyCount = 0;
+    let store = loadStore();
+    let busy = 0;
 
-    function cleanNick(raw) {
-      return String(raw || "").trim().replace(/[^\w가-힣ㄱ-ㅎㅏ-ㅣ _-]/g, "").slice(0, 16);
+    function cleanNick(v) {
+      return String(v || "").trim().replace(/[^\w가-힣ㄱ-ㅎㅏ-ㅣ _-]/g, "").slice(0, 16);
     }
 
-    function loadLocal() {
+    function loadStore() {
       try {
-        const parsed = JSON.parse(localStorage.getItem(LOCAL_CACHE_KEY) || "{}");
-        return {
-          pages: parsed.pages || {},
-          guests: parsed.guests || {}
-        };
+        const d = JSON.parse(localStorage.getItem(CACHE_KEY) || "{}");
+        return { pages: d.pages || {}, guests: d.guests || {} };
       } catch {
         return { pages: {}, guests: {} };
       }
     }
 
-    function saveLocal(nextDb) {
-      dbCache = {
-        pages: nextDb.pages || {},
-        guests: nextDb.guests || {}
-      };
-      try {
-        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(dbCache));
-      } catch {}
+    function saveStore(next) {
+      store = { pages: next.pages || {}, guests: next.guests || {} };
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(store)); } catch {}
     }
 
-    function fallbackPage(nick) {
-      const name = nick || "친구";
+    function basePageFor(nick) {
+      const n = nick || "친구";
+      const t = TEMPLATES[0];
       return {
-        nickname: name,
-        title: `${name}의 미니홈피`,
-        subtitle: "AI 채팅이나 직접 글쓰기로 꾸며 보세요!",
-        emoji: "🦖",
-        theme: "classic",
-        mood: "😎 오늘 기분 최고",
-        cards: [
-          { label: "최애 음식", value: "떡볶이" },
-          { label: "좋아하는 것", value: "게임" },
-          { label: "한마디", value: "환영해요!" }
-        ]
+        nickname: n,
+        title: `${n}의 스튜디오`,
+        subtitle: t.subtitle,
+        emoji: t.emoji,
+        theme: t.theme,
+        mood: t.mood,
+        cards: t.cards.slice()
       };
     }
 
-    async function postApi(payload) {
+    async function callApi(payload) {
       const res = await fetch(SHEET_WEB_APP_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = await res.json();
-      if (!json.ok) throw new Error(json.error || "API 오류");
-      return json;
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "서버 오류");
+      return data;
     }
 
-    async function syncAll(force = false) {
-      if (busyCount > 0) return;
-      const pill = document.getElementById("connPill");
+    async function syncServer(force = false) {
+      if (busy > 0) return;
+      const lbl = document.getElementById("connLabel");
       try {
-        const data = await postApi({ action: "getAll", force });
-        saveLocal({ pages: data.pages, guests: data.guests });
-        pill.textContent = "연결됨";
+        const data = await callApi({ action: "getAll", force });
+        saveStore({ pages: data.pages, guests: data.guests });
+        lbl.textContent = "LIVE";
       } catch {
-        pill.textContent = "캐시 표시 중";
+        lbl.textContent = "LOCAL";
       }
-      renderAll();
+      render();
     }
 
-    function renderFriendsStrip() {
-      const strip = document.getElementById("friendsStrip");
-      const nicks = Object.keys(dbCache.pages);
-      if (myNick && !nicks.includes(myNick)) nicks.unshift(myNick);
+    function renderTemplates() {
+      const grid = document.getElementById("tplGrid");
+      grid.innerHTML = "";
+      TEMPLATES.forEach((tpl) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tpl-card";
+        btn.innerHTML = `
+          <div class="tpl-badge">${tpl.badge}</div>
+          <div class="tpl-name">${tpl.name}</div>
+          <div class="tpl-desc">${tpl.desc}</div>
+        `;
+        btn.addEventListener("click", () => applyTemplate(tpl));
+        grid.appendChild(btn);
+      });
+    }
 
-      if (!nicks.length) {
-        strip.innerHTML = '<span style="font-size:12px; color:var(--muted);">닉네임을 입력하고 첫 홈페이지를 만들어 보세요!</span>';
+    async function applyTemplate(tpl) {
+      if (busy > 0) return;
+      if (!myNick) {
+        const typed = cleanNick(document.getElementById("nickInput").value);
+        if (!typed) {
+          document.getElementById("tplStatus").textContent = "먼저 위에서 내 닉네임을 입력해 주세요!";
+          document.getElementById("nickInput").focus();
+          return;
+        }
+        myNick = typed;
+        localStorage.setItem(NICK_KEY, myNick);
+      }
+      viewingNick = myNick;
+      syncUrl(myNick);
+
+      const page = {
+        nickname: myNick,
+        title: `${myNick} · ${tpl.title}`,
+        subtitle: tpl.subtitle,
+        emoji: tpl.emoji,
+        theme: tpl.theme,
+        mood: tpl.mood,
+        cards: tpl.cards.slice()
+      };
+
+      store.pages[myNick] = page;
+      saveStore(store);
+      render();
+
+      const st = document.getElementById("tplStatus");
+      st.textContent = `${tpl.name} 템플릿 적용 중...`;
+      busy++;
+      try {
+        const res = await callApi({ action: "savePage", nickname: myNick, page });
+        store.pages[myNick] = res.page;
+        saveStore(store);
+        st.textContent = `${tpl.name} 템플릿이 저장되었어요!`;
+        render();
+      } catch {
+        st.textContent = "이 기기에 적용되었어요.";
+      } finally {
+        busy--;
+      }
+    }
+
+    function renderFriends() {
+      const bar = document.getElementById("friendsBar");
+      const names = Object.keys(store.pages);
+      if (myNick && !names.includes(myNick)) names.unshift(myNick);
+
+      if (!names.length) {
+        bar.innerHTML = '<span style="font-size:12px; color:var(--muted);">닉네임을 입력하고 나만의 스튜디오를 열어 보세요.</span>';
         return;
       }
 
-      strip.innerHTML = "";
-      nicks.forEach((n) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        const isCurrent = n === viewingNick;
-        const isMine = n === myNick;
-        btn.className = "friend-chip" + (isCurrent ? " active" : "");
-        btn.textContent = isMine ? `★ ${n}(나)` : `👀 ${n}`;
-        btn.addEventListener("click", () => {
+      bar.innerHTML = "";
+      names.forEach((n) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "friend-pill" + (n === viewingNick ? " active" : "");
+        b.textContent = n === myNick ? `★ ${n}` : `👀 ${n}`;
+        b.addEventListener("click", () => {
           viewingNick = n;
-          updateUrlUser(n);
-          renderAll();
+          syncUrl(n);
+          render();
         });
-        strip.appendChild(btn);
+        bar.appendChild(b);
       });
     }
 
     function renderShowcase() {
       const target = viewingNick || myNick || "친구";
-      const page = dbCache.pages[target] || fallbackPage(target);
-      const isMine = Boolean(myNick) && target === myNick;
+      const page = store.pages[target] || basePageFor(target);
+      const mine = Boolean(myNick) && target === myNick;
 
       document.body.setAttribute("data-theme", page.theme || "classic");
-      document.getElementById("modeBadge").textContent = isMine ? "내 홈피 (수정 가능)" : "친구 홈피 (구경 중)";
-      document.getElementById("viewingNickLabel").textContent = `주인장: ${target}`;
-      document.getElementById("viewEmoji").textContent = page.emoji || "🦖";
-      document.getElementById("viewTitle").textContent = page.title || `${target}의 미니홈피`;
-      document.getElementById("viewSubtitle").textContent = page.subtitle || "";
-      document.getElementById("viewMood").textContent = page.mood || "😎 기분 좋음";
+      document.getElementById("badgeRole").textContent = mine ? "MY STUDIO" : "FRIEND VIEW";
+      document.getElementById("badgeOwner").textContent = `@${target}`;
+      document.getElementById("heroEmoji").textContent = page.emoji || "🎮";
+      document.getElementById("heroTitle").textContent = page.title || `${target}의 스튜디오`;
+      document.getElementById("heroSub").textContent = page.subtitle || "";
+      document.getElementById("heroMood").textContent = page.mood || "⚡ 오늘 텐션 최고";
 
-      const cardsWrap = document.getElementById("viewCards");
-      cardsWrap.innerHTML = "";
+      const grid = document.getElementById("bentoGrid");
+      grid.innerHTML = "";
       (page.cards || []).forEach((c) => {
-        const box = document.createElement("div");
-        box.className = "info-card";
-        const lbl = document.createElement("span");
-        lbl.className = "info-label";
-        lbl.textContent = c.label || "항목";
-        const val = document.createElement("div");
-        val.className = "info-val";
-        val.textContent = c.value || "";
-        box.append(lbl, val);
-        cardsWrap.appendChild(box);
+        const tile = document.createElement("div");
+        tile.className = "bento-tile";
+        const k = document.createElement("div");
+        k.className = "bento-k";
+        k.textContent = c.label || "항목";
+        const v = document.createElement("div");
+        v.className = "bento-v";
+        v.textContent = c.value || "";
+        tile.append(k, v);
+        grid.appendChild(tile);
       });
 
       const active = document.activeElement;
-      const inDirectForm = active && document.getElementById("directForm").contains(active);
-      if (!inDirectForm) {
-        document.getElementById("directTitle").value = page.title || "";
-        document.getElementById("directSubtitle").value = page.subtitle || "";
-        document.getElementById("directEmoji").value = page.emoji || "🦖";
-        document.getElementById("directCard1").value = page.cards && page.cards[0] ? `${page.cards[0].label} : ${page.cards[0].value}` : "";
-        document.getElementById("directCard2").value = page.cards && page.cards[1] ? `${page.cards[1].label} : ${page.cards[1].value}` : "";
+      if (!(active && document.getElementById("editForm").contains(active))) {
+        document.getElementById("editTitle").value = page.title || "";
+        document.getElementById("editSub").value = page.subtitle || "";
+        document.getElementById("editEmoji").value = page.emoji || "🎮";
+        document.getElementById("editC1").value = page.cards && page.cards[0] ? `${page.cards[0].label} : ${page.cards[0].value}` : "";
+        document.getElementById("editC2").value = page.cards && page.cards[1] ? `${page.cards[1].label} : ${page.cards[1].value}` : "";
       }
     }
 
     function renderGuests() {
       const target = viewingNick || myNick;
-      const list = (target && dbCache.guests[target]) ? dbCache.guests[target] : [];
-      document.getElementById("guestBadgeCount").textContent = String(list.length);
+      const list = (target && store.guests[target]) ? store.guests[target] : [];
+      document.getElementById("guestNum").textContent = String(list.length);
+      const box = document.getElementById("guestBox");
 
-      const container = document.getElementById("guestList");
       if (!target) {
-        container.innerHTML = '<div class="empty-msg">먼저 닉네임을 입력해 주세요.</div>';
+        box.innerHTML = '<div class="empty">닉네임을 먼저 입력해 주세요.</div>';
         return;
       }
       if (!list.length) {
-        container.innerHTML = '<div class="empty-msg">아직 방명록이 없어요. 첫 메시지를 남겨 보세요!</div>';
+        box.innerHTML = '<div class="empty">첫 번째 방명록을 남겨 보세요!</div>';
         return;
       }
 
-      container.innerHTML = "";
+      box.innerHTML = "";
       list.slice().reverse().slice(0, 30).forEach((g) => {
-        const row = document.createElement("div");
-        row.className = "guest-row";
+        const card = document.createElement("div");
+        card.className = "guest-card";
 
-        const head = document.createElement("div");
-        head.className = "guest-head";
+        const meta = document.createElement("div");
+        meta.className = "guest-meta";
 
-        const author = document.createElement("strong");
-        author.textContent = g.author;
+        const who = document.createElement("strong");
+        who.textContent = g.author;
 
-        const time = document.createElement("span");
-        time.style.color = "var(--muted)";
-        time.textContent = g.time || "";
+        const when = document.createElement("span");
+        when.style.color = "var(--muted)";
+        when.textContent = g.time || "";
 
-        const msg = document.createElement("div");
-        msg.className = "guest-msg";
-        msg.textContent = g.message;
+        const say = document.createElement("div");
+        say.className = "guest-text";
+        say.textContent = g.message;
 
-        head.append(author, time);
-        row.append(head, msg);
-        container.appendChild(row);
+        meta.append(who, when);
+        card.append(meta, say);
+        box.appendChild(card);
       });
     }
 
-    function renderTeacherBoard() {
-      const grid = document.getElementById("teacherGrid");
-      const list = Object.values(dbCache.pages);
-      document.getElementById("boardCount").textContent = String(list.length);
+    function renderBoard() {
+      const grid = document.getElementById("boardGrid");
+      const list = Object.values(store.pages);
+      document.getElementById("boardTotal").textContent = String(list.length);
 
       if (!list.length) {
-        grid.innerHTML = '<div class="empty-msg">아직 만들어진 학생 페이지가 없습니다.</div>';
+        grid.innerHTML = '<div class="empty">아직 완성된 페이지가 없습니다.</div>';
         return;
       }
 
       grid.innerHTML = "";
       list.forEach((p) => {
         const tile = document.createElement("div");
-        tile.className = "student-tile";
+        tile.className = "board-tile";
         tile.innerHTML = `
-          <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-            <span style="font-size:24px;">${p.emoji || "🦖"}</span>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+            <span style="font-size:26px;">${p.emoji || "🎮"}</span>
             <div>
-              <div style="font-weight:800;">${p.nickname}</div>
-              <div style="font-size:11px; color:var(--muted);">${p.title || ""}</div>
+              <div style="font-weight:900;">${p.nickname}</div>
+              <div style="font-size:12px; color:var(--muted);">${p.title || ""}</div>
             </div>
           </div>
-          <div style="font-size:12px; color:var(--muted);">${(p.cards || []).map((c) => `${c.label}:${c.value}`).join(" · ")}</div>
+          <div style="font-size:12px; color:var(--muted);">${(p.cards || []).map((c) => `${c.label}: ${c.value}`).join(" · ")}</div>
         `;
         tile.addEventListener("click", () => {
           viewingNick = p.nickname;
-          updateUrlUser(p.nickname);
-          renderAll();
+          syncUrl(p.nickname);
+          render();
         });
         grid.appendChild(tile);
       });
     }
 
-    function renderAll() {
+    function render() {
       if (myNick && !document.getElementById("nickInput").value) {
         document.getElementById("nickInput").value = myNick;
       }
-      if (myNick && !document.getElementById("guestAuthorInput").value) {
-        document.getElementById("guestAuthorInput").value = myNick;
+      if (myNick && !document.getElementById("guestWho").value) {
+        document.getElementById("guestWho").value = myNick;
       }
-      renderFriendsStrip();
+      renderFriends();
       renderShowcase();
       renderGuests();
-      renderTeacherBoard();
+      renderBoard();
     }
 
-    function updateUrlUser(nick) {
+    function syncUrl(nick) {
       if (!nick) return;
-      const url = new URL(location.href);
-      url.searchParams.set("user", nick);
-      history.replaceState(null, "", url.toString());
+      const u = new URL(location.href);
+      u.searchParams.set("user", nick);
+      history.replaceState(null, "", u.toString());
     }
 
-    function appendChatBubble(role, text) {
-      const log = document.getElementById("chatLog");
+    function addBubble(who, text) {
+      const box = document.getElementById("chatBox");
       const div = document.createElement("div");
-      div.className = `bubble ${role}`;
+      div.className = `msg ${who}`;
       div.textContent = text;
-      log.appendChild(div);
-      log.scrollTop = log.scrollHeight;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
     }
 
-    function switchTab(tab) {
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tab === tab);
+    document.querySelectorAll(".seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const v = btn.dataset.view;
+        document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".tab-view").forEach((p) => p.classList.toggle("active", p.id === `view-${v}`));
       });
-      document.querySelectorAll(".panel").forEach((panel) => {
-        panel.classList.toggle("active", panel.id === `panel-${tab}`);
-      });
-    }
-
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
     document.getElementById("nickForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const cleaned = cleanNick(document.getElementById("nickInput").value);
-      if (!cleaned) return;
-      myNick = cleaned;
-      viewingNick = cleaned;
-      localStorage.setItem(MY_NICK_KEY, cleaned);
-      updateUrlUser(cleaned);
+      const n = cleanNick(document.getElementById("nickInput").value);
+      if (!n) return;
+      myNick = n;
+      viewingNick = n;
+      localStorage.setItem(NICK_KEY, n);
+      syncUrl(n);
 
-      if (!dbCache.pages[cleaned]) {
-        const initPage = fallbackPage(cleaned);
-        dbCache.pages[cleaned] = initPage;
-        saveLocal(dbCache);
-        renderAll();
-        busyCount++;
+      if (!store.pages[n]) {
+        const init = basePageFor(n);
+        store.pages[n] = init;
+        saveStore(store);
+        render();
+        busy++;
         try {
-          const res = await postApi({ action: "savePage", nickname: cleaned, page: initPage });
-          dbCache.pages[cleaned] = res.page;
-          saveLocal(dbCache);
+          const res = await callApi({ action: "savePage", nickname: n, page: init });
+          store.pages[n] = res.page;
+          saveStore(store);
         } catch {}
-        busyCount--;
+        busy--;
       }
-      renderAll();
+      render();
     });
 
-    document.getElementById("goMyHomeBtn").addEventListener("click", () => {
-      if (!myNick) {
-        document.getElementById("nickInput").focus();
-        return;
-      }
+    document.getElementById("myHomeBtn").addEventListener("click", () => {
+      if (!myNick) return document.getElementById("nickInput").focus();
       viewingNick = myNick;
-      updateUrlUser(myNick);
-      renderAll();
+      syncUrl(myNick);
+      render();
     });
 
-    document.getElementById("teacherToggleBtn").addEventListener("click", () => {
+    document.getElementById("boardBtn").addEventListener("click", () => {
       document.body.classList.toggle("teacher-mode");
-      renderAll();
+      render();
     });
 
-    document.getElementById("manualRefreshBtn").addEventListener("click", () => syncAll(true));
+    document.getElementById("refreshNowBtn").addEventListener("click", () => syncServer(true));
 
-    document.querySelectorAll(".quick-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        document.getElementById("aiPromptInput").value = chip.dataset.prompt;
-        document.getElementById("aiPromptInput").focus();
+    document.querySelectorAll(".chip").forEach((c) => {
+      c.addEventListener("click", () => {
+        document.getElementById("chatInput").value = c.dataset.ask;
+        document.getElementById("chatInput").focus();
       });
     });
 
-    document.getElementById("aiChatForm").addEventListener("submit", async (e) => {
+    document.getElementById("chatForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (busyCount > 0) return;
+      if (busy > 0) return;
 
       if (!myNick) {
         const typed = cleanNick(document.getElementById("nickInput").value);
         if (!typed) {
-          document.getElementById("aiStatus").textContent = "먼저 위에서 내 닉네임을 입력해 주세요!";
-          document.getElementById("nickInput").focus();
-          return;
+          document.getElementById("chatStatus").textContent = "먼저 위에서 내 닉네임을 입력해 주세요!";
+          return document.getElementById("nickInput").focus();
         }
         myNick = typed;
-        localStorage.setItem(MY_NICK_KEY, myNick);
+        localStorage.setItem(NICK_KEY, myNick);
       }
 
       viewingNick = myNick;
-      updateUrlUser(myNick);
+      syncUrl(myNick);
 
-      const input = document.getElementById("aiPromptInput");
-      const sendBtn = document.getElementById("aiSendBtn");
-      const status = document.getElementById("aiStatus");
-      const promptText = input.value.trim();
-      if (!promptText) return;
+      const inp = document.getElementById("chatInput");
+      const btn = document.getElementById("chatSend");
+      const st = document.getElementById("chatStatus");
+      const text = inp.value.trim();
+      if (!text) return;
 
-      const currentPage = dbCache.pages[myNick] || fallbackPage(myNick);
-      appendChatBubble("user", promptText);
-      input.value = "";
-      sendBtn.disabled = true;
-      busyCount++;
-      status.textContent = "AI가 홈페이지를 만들고 수정하는 중...";
+      const cur = store.pages[myNick] || basePageFor(myNick);
+      addBubble("me", text);
+      inp.value = "";
+      btn.disabled = true;
+      busy++;
+      st.textContent = "AI가 스튜디오를 꾸미는 중...";
 
       try {
-        const res = await postApi({
-          action: "chatEdit",
-          nickname: myNick,
-          currentPage,
-          message: promptText
-        });
-        dbCache.pages[myNick] = res.page;
-        saveLocal(dbCache);
-        appendChatBubble("ai", res.reply || "반영 완료!");
-        status.textContent = "저장 완료! 내 홈페이지가 바뀌었어요.";
-        renderAll();
+        const res = await callApi({ action: "chatEdit", nickname: myNick, currentPage: cur, message: text });
+        store.pages[myNick] = res.page;
+        saveStore(store);
+        addBubble("bot", res.reply || "반영 완료!");
+        st.textContent = "반영 완료!";
+        render();
       } catch (err) {
-        appendChatBubble("ai", "잠시 연결이 바빠요. 한 번만 다시 눌러 줘!");
-        status.textContent = `오류: ${err.message}`;
+        addBubble("bot", "잠시 응답이 늦어요. 한 번만 다시 보내 줘!");
+        st.textContent = `오류: ${err.message}`;
       } finally {
-        busyCount--;
-        sendBtn.disabled = false;
+        busy--;
+        btn.disabled = false;
       }
     });
 
     document.getElementById("guestForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (busyCount > 0) return;
+      if (busy > 0) return;
       const target = viewingNick || myNick;
-      const status = document.getElementById("guestStatus");
-      const btn = document.getElementById("guestSubmitBtn");
-      const author = cleanNick(document.getElementById("guestAuthorInput").value || myNick || "친구");
-      const message = document.getElementById("guestMsgInput").value.trim().slice(0, 120);
-
-      if (!target) {
-        status.textContent = "누구의 방명록인지 먼저 선택하거나 닉네임을 입력해 주세요.";
-        return;
-      }
-      if (!author || !message) return;
+      const st = document.getElementById("guestStatus");
+      const btn = document.getElementById("guestSend");
+      const author = cleanNick(document.getElementById("guestWho").value || myNick || "친구");
+      const message = document.getElementById("guestSay").value.trim().slice(0, 120);
+      if (!target || !author || !message) return;
 
       const entry = {
         author,
@@ -938,98 +1184,85 @@
         time: new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })
       };
 
-      dbCache.guests[target] = dbCache.guests[target] || [];
-      dbCache.guests[target].push(entry);
-      saveLocal(dbCache);
-      document.getElementById("guestMsgInput").value = "";
+      store.guests[target] = store.guests[target] || [];
+      store.guests[target].push(entry);
+      saveStore(store);
+      document.getElementById("guestSay").value = "";
       renderGuests();
 
       btn.disabled = true;
-      busyCount++;
-      status.textContent = "방명록 저장 중...";
+      busy++;
+      st.textContent = "저장 중...";
       try {
-        await postApi({
-          action: "addGuest",
-          targetNickname: target,
-          author,
-          message,
-          time: entry.time
-        });
-        status.textContent = "방명록을 남겼어요!";
+        await callApi({ action: "addGuest", targetNickname: target, author, message, time: entry.time });
+        st.textContent = "방명록을 남겼어요!";
       } catch {
-        status.textContent = "이 기기에는 표시되었어요 (동기화 재시도 예정).";
+        st.textContent = "이 기기에 표시되었어요.";
       } finally {
-        busyCount--;
+        busy--;
         btn.disabled = false;
       }
     });
 
-    document.getElementById("directForm").addEventListener("submit", async (e) => {
+    document.getElementById("editForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (busyCount > 0) return;
+      if (busy > 0) return;
       if (!myNick) {
-        document.getElementById("directStatus").textContent = "먼저 위에서 내 닉네임을 입력해 주세요.";
+        document.getElementById("editStatus").textContent = "먼저 닉네임을 입력해 주세요.";
         return;
       }
       viewingNick = myNick;
-      updateUrlUser(myNick);
+      syncUrl(myNick);
 
-      const base = dbCache.pages[myNick] || fallbackPage(myNick);
-      const rawLines = [
-        document.getElementById("directCard1").value,
-        document.getElementById("directCard2").value
-      ];
-      const parsedCards = rawLines
-        .map((line) => line.trim())
+      const base = store.pages[myNick] || basePageFor(myNick);
+      const cards = [document.getElementById("editC1").value, document.getElementById("editC2").value]
+        .map((s) => s.trim())
         .filter(Boolean)
-        .map((line) => {
-          const parts = line.split(":");
-          if (parts.length >= 2) {
-            return { label: parts[0].trim().slice(0, 16) || "항목", value: parts.slice(1).join(":").trim().slice(0, 40) };
-          }
-          return { label: "메모", value: line.slice(0, 40) };
+        .map((s) => {
+          const i = s.indexOf(":");
+          if (i > -1) return { label: s.slice(0, i).trim().slice(0, 16) || "항목", value: s.slice(i + 1).trim().slice(0, 40) };
+          return { label: "메모", value: s.slice(0, 40) };
         })
         .filter((c) => c.value);
 
       const nextPage = {
         ...base,
         nickname: myNick,
-        title: document.getElementById("directTitle").value.trim().slice(0, 36) || `${myNick}의 미니홈피`,
-        subtitle: document.getElementById("directSubtitle").value.trim().slice(0, 80),
-        emoji: document.getElementById("directEmoji").value.trim().slice(0, 8) || "🦖",
-        cards: parsedCards.length ? parsedCards : base.cards
+        title: document.getElementById("editTitle").value.trim().slice(0, 36) || `${myNick}의 스튜디오`,
+        subtitle: document.getElementById("editSub").value.trim().slice(0, 80),
+        emoji: document.getElementById("editEmoji").value.trim().slice(0, 8) || "🎮",
+        cards: cards.length ? cards : base.cards
       };
 
-      dbCache.pages[myNick] = nextPage;
-      saveLocal(dbCache);
-      renderAll();
+      store.pages[myNick] = nextPage;
+      saveStore(store);
+      render();
 
-      const btn = document.getElementById("directSaveBtn");
-      const status = document.getElementById("directStatus");
+      const btn = document.getElementById("editSave");
+      const st = document.getElementById("editStatus");
       btn.disabled = true;
-      busyCount++;
-      status.textContent = "저장 중...";
+      busy++;
+      st.textContent = "저장 중...";
       try {
-        const res = await postApi({ action: "savePage", nickname: myNick, page: nextPage });
-        dbCache.pages[myNick] = res.page;
-        saveLocal(dbCache);
-        status.textContent = "저장 완료!";
-        renderAll();
+        const res = await callApi({ action: "savePage", nickname: myNick, page: nextPage });
+        store.pages[myNick] = res.page;
+        saveStore(store);
+        st.textContent = "저장 완료!";
+        render();
       } catch (err) {
-        status.textContent = `저장 오류: ${err.message}`;
+        st.textContent = `저장 오류: ${err.message}`;
       } finally {
-        busyCount--;
+        busy--;
         btn.disabled = false;
       }
     });
 
-    renderAll();
-    syncAll(true);
+    renderTemplates();
+    render();
+    syncServer(true);
 
     setInterval(() => {
-      if (!document.hidden && busyCount === 0) {
-        syncAll(false);
-      }
+      if (!document.hidden && busy === 0) syncServer(false);
     }, 7000);
   </script>
 </body>
