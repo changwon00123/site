@@ -1,0 +1,29 @@
+// Demonstration only. Same browser / same origin; each tab has its own resident identity.
+import {initialClass,initialRoom,initialWallet,makeCode,assert,purchase,answer,editRoom,tally} from './model.js';
+const key='malang-v1-demo';let listeners=new Set();
+const read=()=>JSON.parse(localStorage.getItem(key)||'{}');
+const write=data=>{localStorage.setItem(key,JSON.stringify(data));for(const fn of listeners)fn()};
+window.addEventListener('storage',e=>{if(e.key===key)for(const fn of listeners)fn()});
+const watch=(get,fn)=>{let last;const run=()=>{const value=get(read()),json=JSON.stringify(value);if(json!==last){last=json;fn(value)}};listeners.add(run);run();return()=>listeners.delete(run)};
+let uid=sessionStorage.getItem('malang-demo-uid');if(!uid){uid=crypto.randomUUID();sessionStorage.setItem('malang-demo-uid',uid)}
+let teacher='demo-teacher';
+function update(code,fn){const all=read(),c=all[code];assert(c,'마을을 찾을 수 없어요.');const result=fn(c);write(all);return result}
+const room=(c,u=uid)=>{assert(c.rooms[u],'주민 등록이 필요해요.');return c.rooms[u]};
+const playing=c=>assert(c.meta.phase==='play','꾸미기 시간이 끝났어요.');
+export const backend={
+ async studentAuth(){return uid},async teacherAuth(){return teacher},async logout(){},
+ async createClass(){const all=read();let code;do{code=makeCode()}while(all[code]);all[code]={meta:initialClass(teacher,code),rooms:{},wallets:{},votes:{},gallery:{}};write(all);return code},
+ async getClass(code){return read()[code]?.meta??null},
+ async join(code,name){return update(code,c=>{if(c.rooms[uid])return uid;playing(c);assert(c.meta.nextNumber<=100,'마을이 가득 찼어요.');c.rooms[uid]=initialRoom(uid,name,c.meta.nextNumber++);c.wallets[uid]=initialWallet();return uid})},
+ watchClass:(c,f)=>watch(a=>a[c]?.meta??null,f),watchRoom:(c,u,f)=>watch(a=>a[c]?.rooms[u]??null,f),watchWallet:(c,u,f)=>watch(a=>a[c]?.wallets[u]??null,f),watchRooms:(c,f)=>watch(a=>Object.values(a[c]?.rooms??{}),f),watchGallery:(c,f)=>watch(a=>Object.values(a[c]?.gallery??{}),f),watchVote:(c,u,f)=>watch(a=>a[c]?.votes[u]??null,f),
+ async edit(code,action){return update(code,c=>{playing(c);c.rooms[uid]=editRoom(room(c),c.wallets[uid],action)})},
+ async buy(code,id){return update(code,c=>{playing(c);c.wallets[uid]=purchase(c.wallets[uid],id)})},
+ async answer(code,id,choice){return update(code,c=>{playing(c);let r=answer(c.wallets[uid],id,choice,c.meta.bonusUntil>Date.now());c.wallets[uid]=r.wallet;return r})},
+ async submit(code,title,intro){return update(code,c=>{assert(c.meta.phase==='exhibit','출품 시간이 아니에요.');Object.assign(room(c),{submitted:true,title,intro,updatedAt:Date.now()})})},
+ async vote(code,target){return update(code,c=>{assert(c.meta.phase==='vote','투표 시간이 아니에요.');assert(!c.votes[uid],'이미 투표했어요.');assert(room(c).number!==target&&c.gallery[target],'투표할 수 없는 작품이에요.');c.votes[uid]={target}})},
+ async patchClass(code,patch){return update(code,c=>Object.assign(c.meta,patch))},
+ async startVote(code){return update(code,c=>{assert(c.meta.phase==='exhibit','먼저 출품을 시작하세요.');const submitted=Object.values(c.rooms).filter(r=>r.submitted);assert(submitted.length>0,'출품작이 없어요.');c.gallery=Object.fromEntries(submitted.map(r=>[r.number,galleryRoom(r)]));c.meta.phase='vote'})},
+ async publish(code){return update(code,c=>{assert(c.meta.phase==='closed','투표를 마감하세요.');c.meta.results=tally(Object.values(c.rooms),Object.values(c.votes));c.meta.phase='results'})},
+ async grant(code,u,amount){return update(code,c=>{const w=c.wallets[u];assert(w,'주민이 없어요.');w.coins+=amount;w.updatedAt=Date.now()})}
+};
+export function galleryRoom(r){const {number,theme,skin,hat,wear,effect,furniture,title,intro}=r;return {number,theme,skin,hat,wear,effect,furniture,title,intro}}
