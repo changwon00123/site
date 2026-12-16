@@ -1,7 +1,7 @@
 import {ITEMS,isFurniture} from './items.js';
 import {QUESTIONS} from './questions.js';
-import {CHALLENGE_QUESTIONS} from './challenge-questions.js?v=1.7';
-import {ROUND_EXTRA} from './round-questions-extra.js?v=1.7';
+import {CHALLENGE_QUESTIONS} from './challenge-questions.js?v=1.8';
+import {ROUND_EXTRA} from './round-questions-extra.js?v=1.8';
 export const CARD_TYPES=[{id:'furniture',name:'가구',art:'sofa_0',color:'#efb977'},{id:'theme',name:'방',art:'theme_8',color:'#83cfc4'},{id:'pet',name:'펫',art:'pet_0',color:'#ed9abd'},{id:'skin',name:'스킨',art:'skin_22',color:'#ab9bea'}];
 export const CARD_TIERS=[{id:'common',name:'일반',price:100,color:'#b7d9c3'},{id:'rare',name:'희귀',price:220,color:'#8ac6ff'},{id:'epic',name:'레어',price:400,color:'#dfafff'}];
 export const petArts=new Set(['pet','penguin','fox','jelly']);

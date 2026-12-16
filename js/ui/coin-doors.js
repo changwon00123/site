@@ -1,5 +1,5 @@
-import {ROUND_LEVELS} from '../../data/gameplay.js?v=1.7';
-import {remainingQuestions,selectRound} from '../core/gameplay.js?v=1.7';
+import {ROUND_LEVELS} from '../../data/gameplay.js?v=1.8';
+import {remainingQuestions,selectRound} from '../core/gameplay.js?v=1.8';
 import {el,button,error,confetti} from './common.js';
 import {evidence,shuffledIndices} from './missions.js';
 export function makeCoinDoors({getWallet,finish,onChange,onRoom}){

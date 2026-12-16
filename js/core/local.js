@@ -1,5 +1,5 @@
 import {galleryRoom,festivalTally,requireVoting,voteRemaining} from './voting.js';
-import {drawCard,finishRound,applyItem,setItemActive} from './gameplay.js?v=1.7';
+import {drawCard,finishRound,applyItem,setItemActive} from './gameplay.js?v=1.8';
 // Demonstration only. Same browser / same origin; each tab has its own resident identity.
 import {initialClass,initialRoom,initialWallet,makeCode,assert,purchase,answer,editRoom,tally} from './model.js';
 const key='malang-v1-demo';let listeners=new Set();

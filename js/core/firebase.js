@@ -1,5 +1,5 @@
 import {galleryRoom,festivalTally,requireVoting,voteRemaining} from './voting.js';
-import {drawCard,finishRound,applyItem,setItemActive} from './gameplay.js?v=1.7';
+import {drawCard,finishRound,applyItem,setItemActive} from './gameplay.js?v=1.8';
 import {firebaseConfig} from '../config.js';
 import {initialClass,initialRoom,initialWallet,makeCode,assert,purchase,answer,editRoom,tally} from './model.js';
 const CDN='https://www.gstatic.com/firebasejs/12.11.0/';

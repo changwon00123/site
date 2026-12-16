@@ -1,4 +1,4 @@
-import {CARD_TIERS,CARD_POOLS,ROUND_LEVELS,ROUND_QUESTIONS} from '../../data/gameplay.js?v=1.7';
+import {CARD_TIERS,CARD_POOLS,ROUND_LEVELS,ROUND_QUESTIONS} from '../../data/gameplay.js?v=1.8';
 import {BY_ID,isFurniture} from '../../data/items.js';
 import {assert,editRoom} from './model.js';
 export const availableCards=(wallet,type,tier)=>(CARD_POOLS[type]?.[tier]||[]).filter(i=>!wallet.owned.includes(i.id));
