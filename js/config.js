@@ -1,12 +1,14 @@
-// Firebase console > 프로젝트 설정 > 내 앱 > SDK 설정 및 구성에서 복사하세요.
-// 설정하기 전에는 같은 브라우저 탭끼리만 작동하는 체험 모드입니다.
+// 말랑마을 v1.1 — Firebase 웹 앱 설정
+
 export const firebaseConfig = {
-  apiKey: '',
-  authDomain: '',
-  projectId: '',
-  storageBucket: '',
-  messagingSenderId: '',
-  appId: ''
+  apiKey: "AIzaSyDAzc9-2JnDVIVUrmjv5iXj8ii3WPBZrw0",
+  authDomain: "city-7b713.firebaseapp.com",
+  projectId: "city-7b713",
+  storageBucket: "city-7b713.firebasestorage.app",
+  messagingSenderId: "790118156696",
+  appId: "1:790118156696:web:2914deb081f6e999ff43ed"
 };
+
 export const IS_DEMO = !firebaseConfig.apiKey || !firebaseConfig.projectId;
-export const START_COINS=350;
+
+export const START_COINS = 350;
