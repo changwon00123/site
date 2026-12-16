@@ -414,7 +414,7 @@
     <div class="topbar">
       <div class="brand">
         <span>🌐 우리 반 미니홈피</span>
-        <span class="badge-live" id="syncBadge">로컬 모드</span>
+        <span class="badge-live" id="syncBadge">연결 확인 중...</span>
       </div>
       <div class="top-actions">
         <button class="btn btn-soft" type="button" id="shareLinkBtn">🔗 내 링크 복사</button>
@@ -567,12 +567,7 @@
   </div>
 
   <script>
-    /**
-     * [선택] 구글 시트 연동 설정
-     * Google Apps Script 웹 앱 URL을 넣으면 학생 데이터가 시트에 저장/불러오기 됩니다.
-     * 비워 두면('') 브라우저(localStorage)만으로 즉시 작동합니다.
-     */
-    const SHEET_WEB_APP_URL = "";
+    const SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxgbEs8itaW-6lsmKUoxef6F4wibjDM-_y0X-avBXeDOjuwYcIgZKwbE6hPar6CufI/exec";
 
     const EMOJIS = ["🦖", "🐱", "🐶", "🦊", "🐼", "🚀", "🎮", "⚽", "🌈", "⭐", "🎧", "🍕"];
     const BANNED_WORDS = ["바보", "멍청이", "시발", "병신", "죽어"];
@@ -587,6 +582,7 @@
     let currentStudentId = sanitizeId(params.get("id") || "01");
     let selectedEmoji = EMOJIS[0];
     let selectedTheme = "classic";
+    let isSyncing = false;
 
     function sanitizeId(raw) {
       const cleaned = String(raw || "01").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
@@ -680,16 +676,19 @@
       document.getElementById("viewHobby").textContent = profile.hobby || "-";
       document.getElementById("viewDream").textContent = profile.dream || "-";
 
-      // 폼에도 현재 값 채우기
-      document.getElementById("inputId").value = profile.id;
-      document.getElementById("inputNickname").value = profile.nickname;
-      document.getElementById("inputMood").value = profile.mood;
-      document.getElementById("inputBio").value = profile.bio;
-      document.getElementById("inputFood").value = profile.food;
-      document.getElementById("inputHobby").value = profile.hobby;
-      document.getElementById("inputDream").value = profile.dream;
-      selectedEmoji = profile.emoji || "🦖";
-      renderEmojiPicker();
+      const activeEl = document.activeElement;
+      const isEditingForm = activeEl && document.getElementById("profileForm").contains(activeEl);
+      if (!isEditingForm) {
+        document.getElementById("inputId").value = profile.id;
+        document.getElementById("inputNickname").value = profile.nickname;
+        document.getElementById("inputMood").value = profile.mood;
+        document.getElementById("inputBio").value = profile.bio;
+        document.getElementById("inputFood").value = profile.food;
+        document.getElementById("inputHobby").value = profile.hobby;
+        document.getElementById("inputDream").value = profile.dream;
+        selectedEmoji = profile.emoji || "🦖";
+        renderEmojiPicker();
+      }
     }
 
     function renderGuests(list) {
@@ -763,29 +762,34 @@
     }
 
     async function refreshView() {
+      if (isSyncing) return;
+      isSyncing = true;
       const badge = document.getElementById("syncBadge");
-      const localDB = loadLocalDB();
 
-      if (SHEET_WEB_APP_URL) {
-        badge.textContent = "구글시트 연동";
-        try {
-          const data = await apiRequest({ action: "getAll" });
-          if (data && data.ok) {
-            saveLocalDB({ profiles: data.profiles || {}, guests: data.guests || {} });
+      try {
+        if (SHEET_WEB_APP_URL) {
+          badge.textContent = "구글시트 연동";
+          try {
+            const data = await apiRequest({ action: "getAll" });
+            if (data && data.ok) {
+              saveLocalDB({ profiles: data.profiles || {}, guests: data.guests || {} });
+            }
+          } catch {
+            badge.textContent = "오프라인 백업";
           }
-        } catch {
-          badge.textContent = "오프라인 백업";
+        } else {
+          badge.textContent = "로컬 모드";
         }
-      } else {
-        badge.textContent = "로컬 모드";
-      }
 
-      const db = loadLocalDB();
-      const profile = db.profiles[currentStudentId] || defaultProfile(currentStudentId);
-      const guestList = db.guests[currentStudentId] || [];
-      renderHome(profile);
-      renderGuests(guestList);
-      renderTeacherGrid(db.profiles);
+        const db = loadLocalDB();
+        const profile = db.profiles[currentStudentId] || defaultProfile(currentStudentId);
+        const guestList = db.guests[currentStudentId] || [];
+        renderHome(profile);
+        renderGuests(guestList);
+        renderTeacherGrid(db.profiles);
+      } finally {
+        isSyncing = false;
+      }
     }
 
     function switchTab(tabName) {
@@ -833,7 +837,7 @@
       nextUrl.searchParams.set("id", newId);
       history.replaceState(null, "", nextUrl.toString());
 
-      statusEl.textContent = "저장 중...";
+      statusEl.textContent = "구글 시트에 저장 중...";
       try {
         if (SHEET_WEB_APP_URL) {
           await apiRequest({ action: "saveProfile", profile });
@@ -895,18 +899,32 @@
 
     document.getElementById("refreshAllBtn").addEventListener("click", refreshView);
 
-    document.getElementById("openSampleBtn").addEventListener("click", () => {
-      const db = loadLocalDB();
+    document.getElementById("openSampleBtn").addEventListener("click", async () => {
       const samples = [
         { id: "02", nickname: "민준", emoji: "⚽", theme: "ocean", mood: "🔥 에너지 충전 완료", bio: "축구하고 게임하는 걸 제일 좋아합니다!", food: "돈까스", hobby: "축구", dream: "프로선수!" },
         { id: "03", nickname: "서연", emoji: "🐱", theme: "berry", mood: "🤩 설레는 중", bio: "그림 그리고 노래 듣는 게 취미예요.", food: "마라탕", hobby: "그림", dream: "웹툰작가" }
       ];
+      const db = loadLocalDB();
       samples.forEach((s) => { db.profiles[s.id] = s; });
       saveLocalDB(db);
       renderTeacherGrid(db.profiles);
+
+      if (SHEET_WEB_APP_URL) {
+        for (const s of samples) {
+          try { await apiRequest({ action: "saveProfile", profile: s }); } catch {}
+        }
+      }
     });
 
+    renderEmojiPicker();
     refreshView();
+
+    // 학생이 폼 입력 중일 때는 덮어쓰지 않으면서 5초마다 최신 데이터 동기화
+    setInterval(() => {
+      if (!document.hidden) {
+        refreshView();
+      }
+    }, 5000);
   </script>
 </body>
 </html>
