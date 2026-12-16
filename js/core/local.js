@@ -1,3 +1,4 @@
+import {drawCard,finishRound,applyItem} from './gameplay.js';
 // Demonstration only. Same browser / same origin; each tab has its own resident identity.
 import {initialClass,initialRoom,initialWallet,makeCode,assert,purchase,answer,editRoom,tally} from './model.js';
 const key='malang-v1-demo';let listeners=new Set();
@@ -17,6 +18,9 @@ export const backend={
  async join(code,name){return update(code,c=>{if(c.rooms[uid])return uid;playing(c);assert(c.meta.nextNumber<=100,'마을이 가득 찼어요.');c.rooms[uid]=initialRoom(uid,name,c.meta.nextNumber++);c.wallets[uid]=initialWallet();return uid})},
  watchClass:(c,f)=>watch(a=>a[c]?.meta??null,f),watchRoom:(c,u,f)=>watch(a=>a[c]?.rooms[u]??null,f),watchWallet:(c,u,f)=>watch(a=>a[c]?.wallets[u]??null,f),watchRooms:(c,f)=>watch(a=>Object.values(a[c]?.rooms??{}),f),watchGallery:(c,f)=>watch(a=>Object.values(a[c]?.gallery??{}),f),watchVote:(c,u,f)=>watch(a=>a[c]?.votes[u]??null,f),
  async edit(code,action){return update(code,c=>{playing(c);c.rooms[uid]=editRoom(room(c),c.wallets[uid],action)})},
+ async draw(code,type,tier){return update(code,c=>{playing(c);const result=drawCard(room(c),c.wallets[uid],type,tier,Math.random(),crypto.randomUUID());c.rooms[uid]=result.room;c.wallets[uid]=result.wallet;return result})},
+ async apply(code,id){return update(code,c=>{playing(c);return c.rooms[uid]=applyItem(room(c),c.wallets[uid],id,crypto.randomUUID())})},
+ async round(code,level,answers){return update(code,c=>{playing(c);const result=finishRound(c.wallets[uid],level,answers,c.meta.bonusUntil>Date.now());c.wallets[uid]=result.wallet;return result})},
  async buy(code,id){return update(code,c=>{playing(c);c.wallets[uid]=purchase(c.wallets[uid],id)})},
  async answer(code,id,choice){return update(code,c=>{playing(c);let r=answer(c.wallets[uid],id,choice,c.meta.bonusUntil>Date.now());c.wallets[uid]=r.wallet;return r})},
  async submit(code,title,intro){return update(code,c=>{assert(c.meta.phase==='exhibit','출품 시간이 아니에요.');Object.assign(room(c),{submitted:true,title,intro,updatedAt:Date.now()})})},
